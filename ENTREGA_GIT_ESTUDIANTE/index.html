@@ -80,17 +80,92 @@
       </div>
     </section>
 
-    <section class="seccion seccion-pendiente" id="analisis" aria-labelledby="titulo-analisis">
-      <p class="etiqueta">Mejora incremental</p>
-      <h2 id="titulo-analisis">Panel de análisis pendiente</h2>
-      <p>
-        En esta zona se construirá paso a paso la mejora de la semana:
-        indicadores, filtros, resumen por categoría e interpretación automática.
+    <section class="seccion" id="analisis" aria-labelledby="titulo-analisis">
+      <div class="seccion__encabezado">
+        <div>
+          <p class="etiqueta">Mejora incremental</p>
+          <h2 id="titulo-analisis">Panel de análisis de datos</h2>
+          <p>
+            Este panel analiza los registros almacenados y permite filtrar la
+            información por búsqueda, categoría y vereda.
+          </p>
+        </div>
+
+        <div class="controles" aria-label="Controles de análisis">
+          <label>
+            Buscar
+            <input id="busqueda" type="search" placeholder="Producto, productor o vereda" />
+          </label>
+
+          <label>
+            Categoría
+            <select id="filtroCategoria">
+              <option value="todas">Todas</option>
+            </select>
+          </label>
+
+          <label>
+            Vereda
+            <select id="filtroVereda">
+              <option value="todas">Todas</option>
+            </select>
+          </label>
+
+          <button class="boton boton--secundario" id="btnRestablecer" type="button">
+            Restablecer filtros
+          </button>
+        </div>
+      </div>
+
+      <p class="estado-filtros" id="estadoFiltros" aria-live="polite">
+        Mostrando todos los registros.
       </p>
-      <p class="nota">
-        Estado inicial: el panel todavía no analiza datos. El estudiante verá
-        la mejora cuando agregue HTML, CSS y JavaScript durante la clase.
-      </p>
+
+      <div class="kpis" aria-label="Indicadores principales">
+        <article class="kpi">
+          <span id="kpiRegistros">0</span>
+          <p>Registros analizados</p>
+        </article>
+
+        <article class="kpi">
+          <span id="kpiUnidades">0</span>
+          <p>Unidades disponibles</p>
+        </article>
+
+        <article class="kpi">
+          <span id="kpiValor">$0</span>
+          <p>Valor total estimado</p>
+        </article>
+
+        <article class="kpi">
+          <span id="kpiPromedio">$0</span>
+          <p>Precio promedio</p>
+        </article>
+
+        <article class="kpi">
+          <span id="kpiCategoria">Sin datos</span>
+          <p>Categoría líder</p>
+        </article>
+
+        <article class="kpi">
+          <span id="kpiVereda">Sin datos</span>
+          <p>Vereda líder</p>
+        </article>
+      </div>
+
+      <div class="paneles">
+        <article class="panel">
+          <h3>Interpretación automática</h3>
+          <p id="insightPrincipal" class="insight">
+            El análisis aparecerá cuando se conecte JavaScript.
+          </p>
+        </article>
+
+        <article class="panel">
+          <h3>Valor por categoría</h3>
+          <div id="listaCategorias" class="lista-analisis"></div>
+        </article>
+      </div>
     </section>
   </main>
 

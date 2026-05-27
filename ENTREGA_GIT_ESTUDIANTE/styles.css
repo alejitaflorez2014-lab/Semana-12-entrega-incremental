@@ -138,6 +138,11 @@ main {
   background: white;
 }
 
+.boton--secundario {
+  color: #111827;
+  background: #e5e7eb;
+}
+
 .tarjetas-contexto {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -183,18 +188,113 @@ tr:last-child td {
   border-bottom: 0;
 }
 
-.seccion-pendiente {
-  border: 2px dashed #93c5fd;
-  background: #f8fbff;
+.controles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(210px, 1fr));
+  gap: 12px;
+  min-width: min(520px, 100%);
 }
 
-.nota {
-  padding: 14px;
-  border-left: 5px solid var(--azul);
-  background: #eaf2ff;
-  border-radius: 12px;
+.controles label {
+  display: grid;
+  gap: 6px;
   color: var(--texto-suave);
   font-weight: 700;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #bcc7d6;
+  border-radius: 12px;
+  font: inherit;
+  background: white;
+}
+
+input:focus,
+select:focus {
+  outline: 3px solid #d7e6ff;
+  border-color: var(--azul);
+}
+
+.estado-filtros {
+  margin: 0 0 18px;
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.kpi,
+.panel {
+  border: 1px solid var(--borde);
+  background: #fbfdff;
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.kpi span {
+  display: block;
+  color: var(--azul);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.kpi p {
+  margin: 8px 0 0;
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+
+.paneles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.insight {
+  margin-bottom: 0;
+  color: var(--texto-suave);
+}
+
+.lista-analisis {
+  display: grid;
+  gap: 14px;
+}
+
+.item-analisis {
+  display: grid;
+  gap: 6px;
+}
+
+.item-analisis__fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 800;
+}
+
+.barra {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e5e7eb;
+}
+
+.barra__relleno {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--azul), var(--verde));
 }
 
 .footer {
@@ -221,9 +321,10 @@ tr:last-child td {
     width: 100%;
     text-align: center;
   }
-}
 
-/*
-  En la clase se agregarán aquí los estilos de la mejora incremental:
-  controles, tarjetas KPI, paneles de análisis y barras visuales.
-*/
+  .kpis,
+  .paneles,
+  .controles {
+    grid-template-columns: 1fr;
+  }
+}
